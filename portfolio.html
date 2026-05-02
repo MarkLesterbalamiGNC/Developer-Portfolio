@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio | PC & Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f1d;
+            --accent: #38bdf8;
+            --text-main: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; 
+        }
+
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between;
+            padding: 40px 60px;
+            z-index: 100;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            cursor: pointer;
+        }
+
+        .container {
+            height: 100vh;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 0 10%;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .screenshot-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .screenshot {
+            width: 300px;
+            height: 200px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .screenshot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cert-box {
+            max-width: 500px;
+            border: 2px solid var(--accent);
+            padding: 10px;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .cert-box img {
+            width: 100%;
+            display: block;
+        }
+
+        .footer-nav {
+            position: fixed;
+            bottom: 40px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            z-index: 100;
+        }
+
+        a { color: white; text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        a:hover { opacity: 1; color: var(--accent); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div>MARK LESTER BALAMI | DEVELOPER PORTFOLIO</div>
+        <div class="nav-links">
+            <a onclick="goTo(0)">Home</a>
+            <a onclick="goTo(1)">Projects</a>
+            <a onclick="goTo(2)">NC2 Expert</a>
+        </div>
+    </nav>
+
+    <div class="container" id="mainSlider">
+        
+        <section>
+            <p style="letter-spacing: 5px; color: var(--accent);">WELCOME</p>
+            <h1>PC BUILDER &<br>DESIGNER</h1>
+            <p>Blending Hardware Expertise with UI/UX Design</p>
+        </section>
+
+        <section>
+            <h1>MY PROJECTS</h1>
+            <div class="screenshot-container">
+                <div class="screenshot">
+                    <img src="images/figma-screenshot-1.jpg" alt="Figma Project">
+                    <p style="font-size: 10px; margin-top: 5px;">FIGMA DESIGN</p>
+                </div>
+                <div class="screenshot">
+                    <img src="images/pc-build-1.jpg" alt="PC Build">
+                    <p style="font-size: 10px; margin-top: 5px;">CUSTOM PC BUILD</p>
+                </div>
+                <div class="screenshot">
+                    <img src="images/pc-build-2.jpg" alt="PC Build">
+                    <p style="font-size: 10px; margin-top: 5px;">PC BUILD UPGRADE</p>
+                </div>
+            </div>
+            <a href="https://www.figma.com/team_invite/redeem/0qPbEWWNcNln1oUWMMrE3M?t=he4Yht9kR4NhgF4Q-21" style="margin-top: 30px; color: var(--accent);">View all on Figma →</a>
+        </section>
+
+        <section>
+            <h1>NC2 EXPERT</h1>
+            <div class="cert-box">
+                <img src="images/nc2-certificate.jpg" alt="TESDA NC2 Certificate">
+            </div>
+            <p style="margin-top: 20px; font-weight: bold;">Computer Systems Servicing NC II</p>
+            <p style="opacity: 0.7;">Verified Technician | TESDA Certified</p>
+        </section>
+
+    </div>
+
+    <div class="footer-nav">
+        <a href="https://www.facebook.com/ikinomi.lester" target="_blank">FACEBOOK</a>
+        <a href="https://mail.google.com/mail/u/1/?hl=en&tf=cm&fs=1&to=marklesterbalami033@gmail.com">CONTACT</a>
+    </div>
+
+    <script>
+        let currentPos = 0;
+        const totalSections = 3;
+
+        function goTo(index) {
+            currentPos = index;
+            document.getElementById('mainSlider').style.transform = `translateY(-${currentPos * 100}vh)`;
+        }
+
+        // Mouse Wheel Scroll logic
+        window.addEventListener('wheel', (e) => {
+            if (e.deltaY > 0 && currentPos < totalSections - 1) {
+                currentPos++;
+            } else if (e.deltaY < 0 && currentPos > 0) {
+                currentPos--;
+            }
+            goTo(currentPos);
+        });
+    </script>
+</body>
+</html>
