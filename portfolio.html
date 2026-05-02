@@ -21,8 +21,6 @@
             font-family: 'Inter', sans-serif;
             overflow: hidden; 
         }
-
-
         nav {
             position: fixed;
             top: 0; width: 100%;
@@ -37,6 +35,7 @@
         .nav-links a {
             margin-left: 20px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .container {
@@ -56,9 +55,30 @@
             text-align: center;
         }
 
+        .profile-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         h1 {
             font-family: 'Oswald', sans-serif;
-            font-size: clamp(4rem, 10vw, 9rem);
+            font-size: clamp(3rem, 8vw, 7rem);
             line-height: 0.9;
             text-transform: uppercase;
             margin-bottom: 20px;
@@ -134,9 +154,12 @@
     <div class="container" id="mainSlider">
         
         <section>
-            <p style="letter-spacing: 5px; color: var(--accent);">WELCOME</p>
+            <div class="profile-circle">
+                <img src="images/me.jpg" alt="Mark Lester Balami">
+            </div>
+            <p style="letter-spacing: 5px; color: var(--accent); font-weight: bold;">WELCOME</p>
             <h1>PC BUILDER &<br>DESIGNER</h1>
-            <p>Blending Hardware Expertise with UI/UX Design</p>
+            <p style="max-width: 600px; opacity: 0.8;">Merging high-performance hardware architecture with intuitive digital interfaces.</p>
         </section>
 
         <section>
@@ -155,7 +178,7 @@
                     <p style="font-size: 10px; margin-top: 5px;">PC BUILD UPGRADE</p>
                 </div>
             </div>
-            <a href="https://www.figma.com/team_invite/redeem/0qPbEWWNcNln1oUWMMrE3M?t=he4Yht9kR4NhgF4Q-21" style="margin-top: 30px; color: var(--accent);">View all on Figma →</a>
+            <a href="https://www.figma.com/team_invite/redeem/0qPbEWWNcNln1oUWMMrE3M?t=he4Yht9kR4NhgF4Q-21" target="_blank" style="margin-top: 30px; color: var(--accent);">View all on Figma →</a>
         </section>
 
         <section>
@@ -176,18 +199,41 @@
 
     <script>
         let currentPos = 0;
-        const totalSections = 3;
+        const sections = document.querySelectorAll('section');
+        const totalSections = sections.length;
 
         function goTo(index) {
             currentPos = index;
             document.getElementById('mainSlider').style.transform = `translateY(-${currentPos * 100}vh)`;
         }
 
-        // Mouse Wheel Scroll logic
+        let isScrolling = false;
         window.addEventListener('wheel', (e) => {
+            if (isScrolling) return;
+            
+            isScrolling = true;
             if (e.deltaY > 0 && currentPos < totalSections - 1) {
                 currentPos++;
             } else if (e.deltaY < 0 && currentPos > 0) {
+                currentPos--;
+            }
+            goTo(currentPos);
+
+            setTimeout(() => {
+                isScrolling = false;
+            }, 800);
+        });
+
+        let touchStart = 0;
+        window.addEventListener('touchstart', (e) => {
+            touchStart = e.touches[0].clientY;
+        });
+
+        window.addEventListener('touchend', (e) => {
+            let touchEnd = e.changedTouches[0].clientY;
+            if (touchStart - touchEnd > 50 && currentPos < totalSections - 1) {
+                currentPos++;
+            } else if (touchEnd - touchStart > 50 && currentPos > 0) {
                 currentPos--;
             }
             goTo(currentPos);
